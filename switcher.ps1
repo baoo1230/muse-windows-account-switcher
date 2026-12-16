@@ -1,5 +1,5 @@
-﻿# Muse Official Windows App - Account Switcher v1.1.3
-# Muse 官方 Windows 桌面版帳號切換器 v1.1.3
+﻿# Muse Official Windows App - Account Switcher v1.1.4
+# Muse 官方 Windows 桌面版帳號切換器 v1.1.4
 #
 # How it works / 原理:
 #   The official Muse app (Facebook.Muse) keeps sign-in, device pairing and
@@ -16,7 +16,7 @@
 param([string]$SwitchTo = '')
 
 $ErrorActionPreference = 'Stop'
-$Version = '1.1.3'
+$Version = '1.1.4'
 $PackageFamily = 'Facebook.Muse_8xx8rvfyw5nnt'
 $LocalState = Join-Path $env:LOCALAPPDATA "Packages\$PackageFamily\LocalState"
 $BaseDir = Join-Path $env:LOCALAPPDATA 'MuseOfficialSwitcher'
