@@ -1,5 +1,5 @@
-# Muse Official Windows App - Account Switcher v1.1.0
-# Muse 官方 Windows 桌面版帳號切換器 v1.1.0
+﻿# Muse Official Windows App - Account Switcher v1.1.1
+# Muse 官方 Windows 桌面版帳號切換器 v1.1.1
 #
 # How it works / 原理:
 #   The official Muse app (Facebook.Muse) keeps sign-in, device pairing and
@@ -16,7 +16,7 @@
 param([string]$SwitchTo = '')
 
 $ErrorActionPreference = 'Stop'
-$Version = '1.1.0'
+$Version = '1.1.1'
 $PackageFamily = 'Facebook.Muse_8xx8rvfyw5nnt'
 $LocalState = Join-Path $env:LOCALAPPDATA "Packages\$PackageFamily\LocalState"
 $BaseDir = Join-Path $env:LOCALAPPDATA 'MuseOfficialSwitcher'
@@ -27,6 +27,15 @@ $LogFile = Join-Path $BaseDir 'switcher.log'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName Microsoft.VisualBasic
+
+# Show startup errors in a dialog instead of failing silently (the .bat
+# launches PowerShell hidden). / 啟動錯誤跳對話框，不要無聲失敗
+trap {
+    [System.Windows.Forms.MessageBox]::Show(
+        "Switcher error / 切換器錯誤:`n$($_.Exception.Message)`n`n$($_.ScriptStackTrace)",
+        'Muse Account Switcher', 'OK', 'Error') | Out-Null
+    exit 1
+}
 
 # ---- i18n ----
 $Strings = @{
