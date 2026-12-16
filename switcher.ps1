@@ -1,5 +1,5 @@
-﻿# Muse Official Windows App - Account Switcher v1.1.1
-# Muse 官方 Windows 桌面版帳號切換器 v1.1.1
+﻿# Muse Official Windows App - Account Switcher v1.1.2
+# Muse 官方 Windows 桌面版帳號切換器 v1.1.2
 #
 # How it works / 原理:
 #   The official Muse app (Facebook.Muse) keeps sign-in, device pairing and
@@ -16,7 +16,7 @@
 param([string]$SwitchTo = '')
 
 $ErrorActionPreference = 'Stop'
-$Version = '1.1.1'
+$Version = '1.1.2'
 $PackageFamily = 'Facebook.Muse_8xx8rvfyw5nnt'
 $LocalState = Join-Path $env:LOCALAPPDATA "Packages\$PackageFamily\LocalState"
 $BaseDir = Join-Path $env:LOCALAPPDATA 'MuseOfficialSwitcher'
@@ -96,7 +96,7 @@ $Strings = @{
     }
     en = @{
         AppTitle = 'Muse Official App Account Switcher'
-        Hint = 'Click an account to switch (the official app will close and reopen)'
+        Hint = 'Click an account to switch (official app restarts)'
         Current = '● {0} (current)'
         NotSignedIn = '{0} (not signed in yet, click to sign in)'
         AddAccount = '+ Add account'
@@ -359,18 +359,20 @@ $form.MaximizeBox = $false
 $form.Font = New-Object System.Drawing.Font('Microsoft JhengHei', 11)
 
 $title = New-Object System.Windows.Forms.Label
-$title.Location = New-Object System.Drawing.Point(16, 14)
-$title.AutoSize = $true
+$title.Location = New-Object System.Drawing.Point(16, 8)
+$title.Size = New-Object System.Drawing.Size(348, 42)
+$title.AutoSize = $false
+$title.TextAlign = 'MiddleLeft'
 $form.Controls.Add($title)
 
 $btnLang = New-Object System.Windows.Forms.Button
-$btnLang.Location = New-Object System.Drawing.Point(372, 10)
-$btnLang.Size = New-Object System.Drawing.Size(64, 28)
+$btnLang.Location = New-Object System.Drawing.Point(376, 12)
+$btnLang.Size = New-Object System.Drawing.Size(64, 32)
 $form.Controls.Add($btnLang)
 
 $panel = New-Object System.Windows.Forms.FlowLayoutPanel
-$panel.Location = New-Object System.Drawing.Point(12, 44)
-$panel.Size = New-Object System.Drawing.Size(424, 180)
+$panel.Location = New-Object System.Drawing.Point(12, 56)
+$panel.Size = New-Object System.Drawing.Size(424, 168)
 $panel.FlowDirection = 'TopDown'
 $panel.WrapContents = $false
 $panel.AutoScroll = $true
