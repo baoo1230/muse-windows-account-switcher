@@ -1,5 +1,5 @@
-﻿# Muse Official Windows App - Account Switcher v1.1.2
-# Muse 官方 Windows 桌面版帳號切換器 v1.1.2
+﻿# Muse Official Windows App - Account Switcher v1.1.3
+# Muse 官方 Windows 桌面版帳號切換器 v1.1.3
 #
 # How it works / 原理:
 #   The official Muse app (Facebook.Muse) keeps sign-in, device pairing and
@@ -16,7 +16,7 @@
 param([string]$SwitchTo = '')
 
 $ErrorActionPreference = 'Stop'
-$Version = '1.1.2'
+$Version = '1.1.3'
 $PackageFamily = 'Facebook.Muse_8xx8rvfyw5nnt'
 $LocalState = Join-Path $env:LOCALAPPDATA "Packages\$PackageFamily\LocalState"
 $BaseDir = Join-Path $env:LOCALAPPDATA 'MuseOfficialSwitcher'
@@ -93,6 +93,7 @@ $Strings = @{
         Renamed = '目前帳號已改名為「{0}」'
         Started = '切換器 v{0} 啟動，目前帳號：{1}'
         FirstRun = '首次執行：假設官方版目前登入的是「{0}」，不是的話請按「改名目前帳號」'
+        LanguageSwitched = '介面語言已切換為繁體中文（帳號名稱與舊 log 維持原文）'
     }
     en = @{
         AppTitle = 'Muse Official App Account Switcher'
@@ -148,10 +149,21 @@ $Strings = @{
         Renamed = 'Current account renamed to "{0}"'
         Started = 'Switcher v{0} started, current account: {1}'
         FirstRun = 'First run: assuming the official app is signed in as "{0}"; if not, use "Rename current"'
+        LanguageSwitched = 'UI language switched to English (account names and old log lines stay as-is)'
     }
 }
 
 $script:Lang = if ([System.Globalization.CultureInfo]::CurrentUICulture.Name -like 'zh*') { 'zh' } else { 'en' }
+# Apply saved language once at startup. Load-State must NOT touch $script:Lang,
+# otherwise toggling language gets overwritten by the old saved value.
+# 啟動時套用一次已儲存語言；Load-State 不可再改 $script:Lang，
+# 否則切換語言會被舊的儲存值蓋回去。
+if (Test-Path $StateFile) {
+    try {
+        $saved = Get-Content $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($saved.lang -eq 'zh' -or $saved.lang -eq 'en') { $script:Lang = [string]$saved.lang }
+    } catch {}
+}
 function T([string]$key) {
     $s = $Strings[$script:Lang][$key]
     if ($args.Count -gt 0) { return ($s -f $args) }
@@ -175,7 +187,6 @@ function Write-Log([string]$msg) {
 function Load-State {
     if (Test-Path $StateFile) {
         $s = Get-Content $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($s.lang -eq 'zh' -or $s.lang -eq 'en') { $script:Lang = [string]$s.lang }
         return @{ current = [string]$s.current; accounts = @($s.accounts | ForEach-Object { [string]$_ }) }
     }
     # First run: assume the official app is signed in as the default account
@@ -489,6 +500,7 @@ $btnLang.Add_Click({
     $script:Lang = if ($script:Lang -eq 'zh') { 'en' } else { 'zh' }
     Save-State (Load-State)
     Update-Texts
+    Write-Log (T 'LanguageSwitched')
 })
 
 Update-Texts
